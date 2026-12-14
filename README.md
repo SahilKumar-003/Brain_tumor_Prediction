@@ -148,16 +148,6 @@ The notebook calculates:
 
 No verified final metric values are stated here because the committed notebook does not provide a consolidated, reproducible evaluation summary. Run the notebook to generate results for the current data and environment.
 
-## Current limitations and recommended improvements
-
-- **Binary classification:** The current notebook maps only `no_tumor` and `Yes`; the `pituitary_tumor` directory is not used in training. Confirm the intended labels and either include all intended classes correctly or document the binary scope.
-- **SMOTE workflow:** The notebook applies SMOTE after the initial train/test split, while the saved model was fitted before the resampled arrays are created. For a reliable evaluation, split first and apply resampling only to the training set (ideally through an imbalanced-learn pipeline); leave the test set untouched.
-- **Portable dataset paths:** Replace absolute local Windows paths with paths built relative to the project directory.
-- **Input validation:** The Streamlit app should check that a file has been uploaded before attempting to open it when the button is clicked.
-- **Model evaluation:** Add class-wise metrics, a clearly labelled confusion matrix, and validation on a held-out test set that reflects the intended class distribution.
-- **Reproducibility:** Set and document random seeds and record dependency versions.
-- **Model and data provenance:** Document dataset source, licensing/permissions, and training procedure.
-- **Clinical validation:** Before any real-world use, the system would require rigorous independent clinical validation, bias assessment, privacy safeguards, and appropriate regulatory review.
 
 ## Responsible use
 
